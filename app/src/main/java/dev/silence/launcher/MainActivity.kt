@@ -130,8 +130,8 @@ class MainActivity : ComponentActivity() {
         override fun onPackageChanged(packageName: String?, user: UserHandle?) = refreshApps()
         override fun onPackagesAvailable(packageNames: Array<out String>?, user: UserHandle?, replacing: Boolean) = refreshApps()
         override fun onPackagesUnavailable(packageNames: Array<out String>?, user: UserHandle?, replacing: Boolean) = refreshApps()
-        override fun onPackageSuspended(packageName: String?, user: UserHandle?) = refreshApps()
-        override fun onPackageUnsuspended(packageName: String?, user: UserHandle?) = refreshApps()
+        override fun onPackagesSuspended(packageNames: Array<out String>?, user: UserHandle?) = refreshApps()
+        override fun onPackagesUnsuspended(packageNames: Array<out String>?, user: UserHandle?) = refreshApps()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
