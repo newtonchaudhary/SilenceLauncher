@@ -33,12 +33,12 @@ jobs:
         run: yes | sdkmanager --licenses || true
 
       - name: Install Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-${ANDROID_COMPILE_SDK}.0" "build-tools;${ANDROID_BUILD_TOOLS}"
+        run: sdkmanager "platform-tools" "platforms;android-${ANDROID_COMPILE_SDK}.1" "build-tools;${ANDROID_BUILD_TOOLS}"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.4.1'
+          gradle-version: '9.5.0'
 
       - name: Run unit tests and build APKs
         run: gradle :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease --stacktrace
