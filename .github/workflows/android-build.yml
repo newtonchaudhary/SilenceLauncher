@@ -1,3 +1,4 @@
+
 name: Android APK build
 
 on:
@@ -28,6 +29,9 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses || true
+
       - name: Install Android SDK packages
         run: sdkmanager "platform-tools" "platforms;android-${ANDROID_COMPILE_SDK}" "build-tools;${ANDROID_BUILD_TOOLS}"
 
@@ -37,12 +41,10 @@ jobs:
           gradle-version: '9.4.1'
 
       - name: Run unit tests and build APKs
-        run: |
-          gradle :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease --stacktrace
+        run: gradle :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease --stacktrace
 
       - name: Report APK sizes
-        run: |
-          find app/build/outputs/apk -type f -name '*.apk' -print -exec du -h {} \;
+        run: find app/build/outputs/apk -type f -name '*.apk' -print -exec du -h {} \;
 
       - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
